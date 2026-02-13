@@ -8,7 +8,7 @@
 body {
     margin: 0;
     padding: 0;
-    background: #ffd6e8;
+    background: radial-gradient(circle at top, #ffe6f2, #ffd6e8);
     font-family: 'Georgia', serif;
     overflow: hidden;
     text-align: center;
@@ -21,7 +21,15 @@ body {
     padding: 20px;
 }
 
-h1 { font-size: 38px; }
+h1 { 
+    font-size: 38px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
 
 p {
     max-width: 700px;
@@ -40,7 +48,10 @@ button {
     transition: 0.3s;
 }
 
-button:hover { transform: scale(1.08); }
+button:hover { 
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255, 0, 102, 0.5);
+}
 
 .yes { background-color: #ff3366; color: white; }
 .no { background-color: white; color: #ff3366; }
@@ -54,8 +65,8 @@ button:hover { transform: scale(1.08); }
 }
 
 @keyframes float {
-    0% { transform: translateY(100vh); }
-    100% { transform: translateY(-10vh); }
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
 }
 
 canvas {
@@ -69,12 +80,10 @@ canvas {
 
 <body>
 
-<!-- Background Song -->
-<iframe width="0" height="0"
-src="https://www.youtube.com/embed/450p7goxZqg?autoplay=1&loop=1&playlist=450p7goxZqg"
-frameborder="0"
-allow="autoplay">
-</iframe>
+<!-- Background Music (No Ads) -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <div class="container" id="content">
 
@@ -125,6 +134,12 @@ Who belongs together forever? 💍</p>
 <canvas id="fireworks"></canvas>
 
 <script>
+
+// Music play on first click (mobile safe)
+document.addEventListener("click", function() {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
 // Floating hearts
 setInterval(() => {
     const heart = document.createElement("div");
@@ -162,7 +177,7 @@ noBtn.addEventListener("mouseover", () => {
 // Fireworks
 function celebrate() {
     document.getElementById("content").innerHTML = `
-    <div style="margin-top:30vh; font-size:35px;">
+    <div style="margin-top:30vh; font-size:35px; animation: fadeIn 2s;">
     AKSHAT 😭❤️<br><br>
     You just made Akshita the happiest girl alive.<br><br>
     Forever yours 💍💖
@@ -193,7 +208,7 @@ function launchFireworks() {
     }
 
     function animate() {
-        ctx.fillStyle = "rgba(0,0,0,0.1)";
+        ctx.fillStyle = "rgba(0,0,0,0.08)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         particles.forEach((p, index) => {
