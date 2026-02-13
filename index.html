@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Akshita ❤️ Akshat</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffd6e8;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    text-align: center;
+    color: #b30059;
+}
+
+.container {
+    position: relative;
+    top: 12vh;
+    padding: 20px;
+}
+
+h1 { font-size: 38px; }
+
+p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 17px;
+    margin: 10px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { transform: scale(1.08); }
+
+.yes { background-color: #ff3366; color: white; }
+.no { background-color: white; color: #ff3366; }
+
+.hidden { display: none; }
+
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Song -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/450p7goxZqg?autoplay=1&loop=1&playlist=450p7goxZqg"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<div class="container" id="content">
+
+<h1>Akshita ❤️ Akshat</h1>
+
+<p>
+Akshat… before I ask you something important,  
+let’s see if you remember our little love story 🥺💖
+</p>
+
+<div id="quiz">
+
+<div class="question">
+<p>Who loves more? 😌</p>
+<button onclick="nextQuestion()">Akshita obviously 💅</button>
+<button onclick="nextQuestion()">Akshat secretly 😏</button>
+</div>
+
+<div class="question hidden">
+<p>Who gets jealous but pretends not to? 👀</p>
+<button onclick="nextQuestion()">Akshita 😇</button>
+<button onclick="nextQuestion()">Akshat 😎</button>
+</div>
+
+<div class="question hidden">
+<p>Who is more cute? 🥰</p>
+<button onclick="nextQuestion()">Akshita 💖</button>
+<button onclick="nextQuestion()">Akshat ❤️</button>
+</div>
+
+<div class="question hidden">
+<p>One last question…  
+Who belongs together forever? 💍</p>
+<button class="yes" onclick="showFinal()">Akshita ❤️ Akshat</button>
+<button class="no" onclick="showFinal()">Obviously US 💕</button>
+</div>
+
+</div>
+
+<div id="finalQuestion" class="hidden">
+<h1>WILL YOU BE MY VALENTINE? 💖</h1>
+<button class="yes" onclick="celebrate()">YES FOREVER 💍</button>
+<button id="noBtn" class="no">No 😢</button>
+</div>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}, 400);
+
+// Quiz logic
+let current = 0;
+const questions = document.querySelectorAll(".question");
+
+function nextQuestion() {
+    questions[current].classList.add("hidden");
+    current++;
+    questions[current].classList.remove("hidden");
+}
+
+function showFinal() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("finalQuestion").classList.remove("hidden");
+}
+
+// No button runs away
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 80 + "vh";
+    noBtn.style.left = Math.random() * 80 + "vw";
+});
+
+// Fireworks
+function celebrate() {
+    document.getElementById("content").innerHTML = `
+    <div style="margin-top:30vh; font-size:35px;">
+    AKSHAT 😭❤️<br><br>
+    You just made Akshita the happiest girl alive.<br><br>
+    Forever yours 💍💖
+    </div>
+    `;
+
+    launchFireworks();
+}
+
+function launchFireworks() {
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function createFirework(x, y) {
+        for (let i = 0; i < 80; i++) {
+            particles.push({
+                x: x,
+                y: y,
+                angle: Math.random() * 2 * Math.PI,
+                speed: Math.random() * 5 + 2,
+                radius: 2
+            });
+        }
+    }
+
+    function animate() {
+        ctx.fillStyle = "rgba(0,0,0,0.1)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, index) => {
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            p.speed *= 0.95;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = "pink";
+            ctx.fill();
+
+            if (p.speed < 0.5) particles.splice(index, 1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    setInterval(() => {
+        createFirework(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+    }, 800);
+
+    animate();
+}
+</script>
+
+</body>
+</html>
